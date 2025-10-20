@@ -25,6 +25,14 @@ class CoffeeContext {
     + make()
 }
 
+note right of CoffeeStrategy
+Strategy interface: defines a common operation
+end note
+
+note right of CoffeeContext
+  Context: uses the interface to delegate behavior
+end note
+
 Client -> CoffeeContext
 CoffeeStrategy --o CoffeeContext
 LatteCoffee --|> CoffeeStrategy

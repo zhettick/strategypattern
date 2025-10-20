@@ -1,7 +1,9 @@
+// Strategy interface: defines a common operation
 public interface CoffeeStrategy {
     void make();
 }
 
+// Concrete strategies
 class LatteCoffee implements CoffeeStrategy {
     public void make() {
         System.out.println("-- LATTE --");
@@ -23,6 +25,7 @@ class CappuccinoCoffee implements CoffeeStrategy {
     }
 }
 
+// Context: uses the interface to delegate behavior
 class CoffeeContext {
     private CoffeeStrategy coffeeStrategy;
 
