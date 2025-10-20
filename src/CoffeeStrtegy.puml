@@ -1,0 +1,34 @@
+@startuml
+class Client {
+    +main(String[] args)
+}
+
+interface CoffeeStrategy {
+    +make()
+}
+
+class LatteCoffee {
+    +make()
+}
+
+class AmericanoCoffee {
+    +make()
+}
+
+class CappuccinoCoffee {
+    +make()
+}
+
+class CoffeeContext {
+    - CoffeeStrategy : coffeeStrategy
+    + setCoffee(CoffeeStrategy coffeeStrategy)
+    + make()
+}
+
+Client -> CoffeeContext
+CoffeeStrategy --o CoffeeContext
+LatteCoffee --|> CoffeeStrategy
+AmericanoCoffee --|> CoffeeStrategy
+CappuccinoCoffee --|> CoffeeStrategy
+
+@enduml
